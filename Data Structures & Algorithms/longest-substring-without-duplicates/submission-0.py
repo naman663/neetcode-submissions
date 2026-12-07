@@ -1,0 +1,24 @@
+class Solution:
+    def lengthOfLongestSubstring(self, s: str) -> int:
+        # Make new string before loop
+        # Append char, if next char is within range 
+        ## and non duplicate (not in string), continue
+        # else, key = string, val = len(string), reset string
+        # continue in the string
+        # return largest value
+
+        temp_string = ""
+        uniq_strs = {}
+
+        for i in range(len(s)):
+            temp_string += s[i]
+            # next char not in cur string, append
+            if i < len(s) - 1 and s[i+1] not in temp_string:
+                continue
+            else:
+                uniq_strs[temp_string] = len(temp_string)
+                temp_string = "" 
+        
+        return max(uniq_strs.values())
+            
+
